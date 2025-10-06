@@ -2,26 +2,148 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+html {
+  scroll-behavior: smooth;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media screen and (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
+@layer base {
+  :root {
+    --foreground: 20 14.3% 4.1%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 20 14.3% 4.1%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 14.3% 4.1%;
+
+    --background: 0 7% 95%;
+
+    --primary: 103 32% 13%;
+    --primary-foreground: 103 32% 13%;
+
+    --secondary: 32 100% 98%;
+    --secondary-foreground: 24 9.8% 10%;
+
+    --muted: 60 4.8% 95.9%;
+    --muted-foreground: 25 5.3% 44.7%;
+
+    --accent: 60 4.8% 95.9%;
+    --accent-foreground: 24 9.8% 10%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 60 9.1% 97.8%;
+
+    --border: 20 5.9% 90%;
+    --input: 103 32% 13%;
+    --ring: 24.6 95% 53.1%;
+    --radius: 1rem;
+  }
+}
+
+* {
+  font-family: var(--font-livvic), sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-oswald), sans-serif;
+}
+
+.rocksalt {
+  font-family: var(--font-rocksalt), sans-serif;
+}
+
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: hsl(var(--background));
+}
+
+.scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scrollbar::-webkit-scrollbar-track {
+  border-radius: 6px;
+  background: #fff;
+}
+
+.scrollbar::-webkit-scrollbar-thumb {
+  background: #949494;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #888888;
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+#nprogress .bar {
+  @apply bg-primary !important;
+}
+
+#nprogress .peg {
+  @apply shadow-md shadow-primary !important;
+}
+
+#nprogress .spinner-icon {
+  @apply border-t-primary border-l-primary !important;
+}
+
+.hero-bg {
+  background-image: url('./../public/images/hero-gif.gif');
+  background-size: cover;
+  background-position: center;
+}
+::selection {
+  background: hsl(var(--primary));
+  color: #fff;
+}
+
+.green-text::selection {
+  background: #fff;
+  color: hsl(var(--primary));
+}
+
+.swiper-pagination-bullet {
+  background-color: #1d2c17 !important;
+  opacity: 1 !important;
+  transition: 0.2s ease all;
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 3px !important;
+}
+.swiper-pagination-bullet-active {
+  background-color: #1d2c17 !important;
+  width: 40px !important;
+}
+
+.tracks-swiper.swiper-grid-column > .swiper-wrapper {
+  display: grid;
+  grid-template-rows: 1fr 1fr 1fr;
+  gap: 10px 20px;
+  grid-auto-flow: column;
 }

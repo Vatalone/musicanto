@@ -1,0 +1,141 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id Int @id @default(autoincrement())
+
+  role           UserRole    @default(USER)
+  email          String      @unique
+  password       String
+  name           String
+  tracks         Track[]
+  isSubscribed   Boolean     @default(false)
+  stories        Story[]
+  posts          Post[]
+  stats          Stats?
+  followers      FollowStats @relation(fields: [followStatsId1], references: [id], name: "FollowersToUser")
+  followStatsId1 Int
+  follows        FollowStats @relation(fields: [followStatsId2], references: [id], name: "FollowsToUser")
+  followStatsId2 Int
+
+  createdAt DateTime @default(now())
+  updateAt  DateTime @updatedAt
+}
+
+model Track {
+  id Int @id @default(autoincrement())
+
+  url           String
+  title         String         @default("No name")
+  author        User           @relation(fields: [authorId], references: [id])
+  authorId      Int
+  imageUrl      String?
+  duration      Int            @default(0)
+  playlistItems PlaylistItem[]
+
+  createdAt DateTime @default(now())
+  updateAt  DateTime @updatedAt
+}
+
+model Playlist {
+  id Int @id @default(autoincrement())
+
+  title         String         @default("No name")
+  totalDuration Int            @default(0)
+  hearings      Int            @default(0)
+  items         PlaylistItem[]
+  imageUrl      String?
+
+  createdAt DateTime @default(now())
+  updateAt  DateTime @updatedAt
+}
+
+model PlaylistItem {
+  id Int @id @default(autoincrement())
+
+  playlist   Playlist @relation(fields: [playlistId], references: [id])
+  playlistId Int
+  track      Track    @relation(fields: [trackId], references: [id])
+  trackId    Int
+
+  createdAt DateTime @default(now())
+  updateAt  DateTime @updatedAt
+}
+
+model Story {
+  id Int @id @default(autoincrement())
+
+  previewImageUrl String
+  items           StoryItem[]
+  user            User        @relation(fields: [userId], references: [id])
+  userId          Int
+
+  createdAt DateTime @default(now())
+  updateAt  DateTime @updatedAt
+}
+
+model StoryItem {
+  id Int @id @default(autoincrement())
+
+  srcUrl  String
+  story   Story  @relation(fields: [storyId], references: [id])
+  storyId Int
+
+  createdAt DateTime @default(now())
+  updateAt  DateTime @updatedAt
+}
+
+model Post {
+  id Int @id @default(autoincrement())
+
+  text   String
+  user   User   @relation(fields: [userId], references: [id])
+  userId Int
+
+  createdAt DateTime @default(now())
+  updateAt  DateTime @updatedAt
+}
+
+model Stats {
+  id Int @id @default(autoincrement())
+
+  hearings       Int?
+  user           User      @relation(fields: [userId], references: [id])
+  userId         Int       @unique
+  level          UserLevel @default(Newbie)
+  description    String    @default("I`m using MUSICANTO!")
+  imageUrl       String    @default("")
+  headerImageUrl String    @default("")
+
+  createdAt DateTime @default(now())
+  updateAt  DateTime @updatedAt
+}
+
+model FollowStats {
+  id Int @id @default(autoincrement())
+
+  follows   User[] @relation(name: "FollowsToUser")
+  followers User[] @relation(name: "FollowersToUser")
+
+  createdAt DateTime @default(now())
+  updateAt  DateTime @updatedAt
+}
+
+enum UserRole {
+  USER
+  MUSICANT
+}
+
+enum UserLevel {
+  Newbie
+  Casual
+  Aficionado
+  Enthusiast
+  Connoisseur
+}
