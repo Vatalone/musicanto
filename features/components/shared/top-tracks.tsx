@@ -9,7 +9,7 @@ type Props = {
 
 export const TopTracks: React.FC<Props> = () => {
   return (
-    <div className="py-[100px]">
+    <div className="py-[100px]" id="tops">
       <Container>
         <div className="flex flex-col items-center gap-8">
           <Title

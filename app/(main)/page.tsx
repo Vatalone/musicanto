@@ -1,4 +1,5 @@
 import {
+  About,
   Charts,
   Hero,
   Promo,
@@ -15,6 +16,7 @@ export default function Page() {
       <TopArtists />
       <Charts />
       <Promo />
+      <About />
     </>
   );
 }

@@ -9,7 +9,7 @@ type Props = {
 
 export const Charts: React.FC<Props> = ({ className }) => {
   return (
-    <div className={cn('py-[100px] bg-zinc-900', className)}>
+    <div className={cn('py-[100px] bg-zinc-900', className)} id="charts">
       <Container>
         <div className="flex flex-col items-center gap-8">
           <Title size="lg" text="Charts" className="text-white rocksalt" />

@@ -14,20 +14,27 @@ export const CollectionFilterGenres: React.FC<Props> = ({
   items,
 }) => {
   const [showAll, setShowAll] = useState<'Shown' | 'Hiden'>('Hiden');
-
+  const colors = [
+    'bg-gradient-to-br from-pink-300 to-purple-700',
+    'bg-gradient-to-br from-orange-300 to-pink-700',
+    'bg-gradient-to-br from-blue-400 to-indigo-900',
+  ];
+  const happyness = ['Usual', 'Happy', 'Sad'];
   return (
     <div
       className={cn(
-        'flex flex-col items-start gap-1 text-zinc-900 p-2 text-sm border border-primary rounded-sm',
+        'flex items-center justify-center gap-1 text-zinc-900 p-2 text-sm border border-primary rounded-sm',
         className,
       )}
     >
       {showAll === 'Hiden'
         ? [...Array(3)].map((item, idx) => (
-            <label key={idx} className="flex items-center gap-2 text-zinc-600">
-              <Checkbox />
-              <p>Hip-hop</p>
-            </label>
+            <div
+              key={idx}
+              className={`flex items-center justify-center text-white w-20 h-20 rounded-sm ${colors[idx]} `}
+            >
+              <p>{happyness[idx]}</p>
+            </div>
           ))
         : [...Array(9)].map((item, idx) => (
             <label key={idx} className="flex items-center gap-2 text-zinc-600">
@@ -36,7 +43,7 @@ export const CollectionFilterGenres: React.FC<Props> = ({
             </label>
           ))}
 
-      {showAll === 'Hiden' ? (
+      {/* {showAll === 'Hiden' ? (
         <button
           className="text-[12px] font-[900] text-primary"
           onClick={() => setShowAll('Shown')}
@@ -50,7 +57,7 @@ export const CollectionFilterGenres: React.FC<Props> = ({
         >
           Hide
         </button>
-      )}
+      )} */}
     </div>
   );
 };

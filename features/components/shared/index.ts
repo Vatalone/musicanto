@@ -14,6 +14,7 @@ export { TopArtists } from './top-artists';
 export { Charts } from './charts';
 export { ChartsItem } from './charts-item';
 export { Promo } from './promo';
+export { About } from './about';
 export { Footer } from './footer';
 export { Profile } from './profile/profile';
 export { ProfilePresent } from './profile/profile-present';
