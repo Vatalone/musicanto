@@ -8,15 +8,15 @@ interface Props {
 export const HeaderNavigation: React.FC<Props> = ({ className }) => {
   return (
     <div className={cn('flex items-center gap-6', className)}>
-      <a href="#" className="relative inline-block transition-all group">
+      <a href="#tops" className="relative inline-block transition-all group">
         tops
         <span className="absolute left-0 -bottom-0.5 h-[1px] w-0 bg-white transition-all duration-300 ease-in-out group-hover:w-full"></span>
       </a>
-      <a href="#" className="relative inline-block transition-all group">
+      <a href="#charts" className="relative inline-block transition-all group">
         charts
         <span className="absolute left-0 -bottom-0.5 h-[1px] w-0 bg-white transition-all duration-300 ease-in-out group-hover:w-full"></span>
       </a>
-      <a href="#" className="relative inline-block transition-all group">
+      <a href="#about" className="relative inline-block transition-all group">
         about
         <span className="absolute left-0 -bottom-0.5 h-[1px] w-0 bg-white transition-all duration-300 ease-in-out group-hover:w-full"></span>
       </a>

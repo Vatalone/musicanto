@@ -16,7 +16,7 @@ export const Promo: React.FC<Props> = ({ className }) => {
   return (
     <div className={cn('py-[100px]', className)}>
       <Container>
-        <div className="bg-primary px-10 py-8 text-white flex justify-between rounded-md relative overflow-hidden">
+        <div className="bg-gradient-to-r from-primary to-zinc-900 px-10 py-8 text-white flex justify-between rounded-md relative overflow-hidden">
           <div className="flex flex-col gap-5 max-w-[600px]">
             <Title text="Create an account" size="xl" />
             <p>

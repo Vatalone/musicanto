@@ -1,11 +1,11 @@
 import { create } from 'zustand';
 
 interface SectionState {
-  currentSection: string;
-  changeSection: (section: string) => void;
+  currentSectionId: number;
+  changeSection: (section: number) => void;
 }
 
-const sectionState = create<SectionState>()(set => ({
-  currentSection: '',
-  changeSection: section => set({ currentSection: section }),
+export const sectionState = create<SectionState>()(set => ({
+  currentSectionId: 1,
+  changeSection: id => set({ currentSectionId: id }),
 }));
